@@ -1,0 +1,8 @@
+services:
+  document-ai-viewer:
+    build: .
+    container_name: document-ai-viewer
+    ports:
+      - "8000:8000"
+    environment:
+      DOCUMENT_AI_JSON: /app/data/sample_document_ai.json
