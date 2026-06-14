@@ -1,0 +1,28 @@
+{
+  "document": {
+    "text": "Invoice #INV-1001\nVendor: Acme Corp\nTotal: $1234.56\nDue Date: 2026-05-10",
+    "pages": [{ "pageNumber": 1 }],
+    "entities": [
+      {
+        "type": "invoice_id",
+        "mentionText": "INV-1001",
+        "confidence": 0.991
+      },
+      {
+        "type": "supplier_name",
+        "mentionText": "Acme Corp",
+        "confidence": 0.974
+      },
+      {
+        "type": "total_amount",
+        "mentionText": "$1234.56",
+        "confidence": 0.969
+      },
+      {
+        "type": "due_date",
+        "mentionText": "2026-05-10",
+        "confidence": 0.955
+      }
+    ]
+  }
+}

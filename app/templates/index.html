@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document AI Viewer</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 2rem;
+        background: #f8fafc;
+        color: #0f172a;
+      }
+      .card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
+        padding: 1.25rem;
+        margin-bottom: 1rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #e2e8f0;
+        text-align: left;
+        padding: 0.6rem;
+      }
+      th {
+        background: #f1f5f9;
+      }
+      .muted {
+        color: #475569;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Document AI Viewer</h1>
+
+    <div class="card">
+      <p><strong>Source JSON:</strong> <span class="muted">{{ file_path }}</span></p>
+      <p><strong>Pages:</strong> {{ page_count }}</p>
+      <p><strong>Document text length:</strong> {{ text_length }} chars</p>
+      <p><strong>Entities found:</strong> {{ entity_count }}</p>
+    </div>
+
+    <div class="card">
+      <h2>Extracted Entities</h2>
+      {% if entities %}
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Value</th>
+            <th>Confidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for entity in entities %}
+          <tr>
+            <td>{{ entity.type }}</td>
+            <td>{{ entity.mentionText }}</td>
+            <td>{{ entity.confidence }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="muted">No entities found in this output.</p>
+      {% endif %}
+    </div>
+  </body>
+</html>
